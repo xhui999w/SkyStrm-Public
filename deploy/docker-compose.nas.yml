@@ -1,0 +1,25 @@
+services:
+  skystrm:
+    image: alpine:3.22
+    container_name: skystrm
+    restart: unless-stopped
+    working_dir: /app
+    # 自动复制到容器内并赋执行权限，Windows 直接拖文件上传 NAS 无需 SSH chmod +x
+    command: ["sh", "-c", "cp /app/skystrm-bin /tmp/skystrm && chmod +x /tmp/skystrm && exec /tmp/skystrm"]
+    ports:
+      - "9627:9527"   # Web 管理后台 & /d/115 STRM 直链入口（避开 SkyStrm 默认端口）
+      - "8695:8095"   # Emby / Jellyfin 302 直链反代端口（避开常见 8095/8096）
+    environment:
+      - TZ=Asia/Shanghai
+      - SKYSTRM_DATA_DIR=/app/data
+      - SKYSTRM_STRM_ROOT=/media
+      - SKYSTRM_BASE_URL=http://192.168.1.100:9627   # ← 绿联 NAS 局域网 IP（与左侧端口 9627 一致）
+      - SKYSTRM_ADMIN_USER=admin
+      - SKYSTRM_ADMIN_PASS=admin123
+      - SKYSTRM_JWT_SECRET=skystrm-nas-change-me
+    volumes:
+      - ./skystrm-linux-amd64:/app/skystrm-bin:ro
+      - ./data:/app/data
+      - /volume2/盘2/media:/media
+      - /etc/ssl/certs:/etc/ssl/certs:ro
+      - /etc/localtime:/etc/localtime:ro

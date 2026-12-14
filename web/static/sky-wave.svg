@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="sky-contours" aria-hidden="true" viewBox="0 0 520 140" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyLine"><stop stop-color="#68bbff" stop-opacity="0"/><stop offset=".56" stop-color="#6af3e7"/><stop offset="1" stop-color="#b1abff"/></linearGradient>
+  </defs>
+  <g stroke="url(#skyLine)" stroke-width="1.2"><path d="M0 96 C170 -75,210 220,332 74 S470 12,555 14" opacity="0.72"/>
+    <path d="M0 99 C170 -65,210 216,332 76 S470 18,555 21" opacity="0.69"/>
+    <path d="M0 102 C170 -55,210 212,332 78 S470 24,555 28" opacity="0.66"/>
+    <path d="M0 105 C170 -45,210 208,332 80 S470 30,555 35" opacity="0.63"/>
+    <path d="M0 108 C170 -35,210 204,332 82 S470 36,555 42" opacity="0.60"/>
+    <path d="M0 111 C170 -25,210 200,332 84 S470 42,555 49" opacity="0.57"/>
+    <path d="M0 114 C170 -15,210 196,332 86 S470 48,555 56" opacity="0.54"/>
+    <path d="M0 117 C170 -5,210 192,332 88 S470 54,555 63" opacity="0.51"/>
+    <path d="M0 120 C170 5,210 188,332 90 S470 60,555 70" opacity="0.48"/>
+    <path d="M0 123 C170 15,210 184,332 92 S470 66,555 77" opacity="0.45"/>
+    <path d="M0 126 C170 25,210 180,332 94 S470 72,555 84" opacity="0.42"/>
+    <path d="M0 129 C170 35,210 176,332 96 S470 78,555 91" opacity="0.39"/>
+    <path d="M0 132 C170 45,210 172,332 98 S470 84,555 98" opacity="0.36"/>
+    <path d="M0 135 C170 55,210 168,332 100 S470 90,555 105" opacity="0.33"/>
+    <path d="M0 138 C170 65,210 164,332 102 S470 96,555 112" opacity="0.30"/>
+    <path d="M0 141 C170 75,210 160,332 104 S470 102,555 119" opacity="0.27"/>
+    <path d="M0 144 C170 85,210 156,332 106 S470 108,555 126" opacity="0.24"/>
+    <path d="M0 147 C170 95,210 152,332 108 S470 114,555 133" opacity="0.21"/></g>
+  <g fill="#cdfffc"><circle cx="332" cy="74" r="3"/><circle cx="332" cy="74" r="9" fill-opacity=".15"/><circle cx="383" cy="30" r="2"/><circle cx="253" cy="31" r="1.5"/></g>
+</svg>

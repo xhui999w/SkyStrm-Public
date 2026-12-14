@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emby 邀请码注册 · SkyStrm SkyProxy</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g9bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23e0f2fe'/%3E%3C/linearGradient%3E%3ClinearGradient id='g9wv' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='50%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='126' height='126' rx='27' fill='url(%23g9bg)' stroke='%23bae6fd' stroke-width='2'/%3E%3Cpath d='M64 20c24.3 0 44 19.7 44 44s-19.7 44-44 44S20 88.3 20 64c0-18.6 11.5-34.5 27.8-40.9C45 31 50 38 64 38c14 0 24 8 24 26 0-20-10-44-24-44z' fill='url(%23g9wv)'/%3E%3Ccircle cx='64' cy='64' r='34' fill='url(%23g9wv)'/%3E%3Cpath d='M36 74c10-12 22 4 36-6 9-6 18-10 25-6-2 17-16 30-33 30-13 0-24-7-28-18z' fill='%2338bdf8' fill-opacity='0.45'/%3E%3Cpath d='M55 49c0-2.5 2.7-4 4.8-2.7l22 13.7c2 1.2 2 4.1 0 5.4l-22 13.7c-2.1 1.3-4.8-.2-4.8-2.7V49z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111827;
+    --card-2: #1e293b;
+    --border: #263244;
+    --text: #f1f5f9;
+    --text-2: #cbd5e1;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --green: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at top right, #1e293b 0%, #0b1120 60%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  .wrap { width: 100%; max-width: 480px; }
+  .head { text-align: center; margin-bottom: 20px; }
+  .badge {
+    display: inline-block; font-size: 11px; letter-spacing: .8px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35);
+  }
+  .head h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .head p { font-size: 13px; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  }
+  .steps {
+    background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.22);
+    border-radius: 10px; padding: 12px 14px; font-size: 12.5px; color: #bfdbfe;
+    line-height: 1.7; margin-bottom: 18px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: 13px; color: var(--text-2); font-weight: 500; }
+  input {
+    width: 100%; background: var(--card-2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 9px; padding: 11px 13px; font-size: 14px; outline: none;
+  }
+  input:focus { border-color: var(--primary); }
+  input.code-in { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 1px; text-transform: uppercase; }
+  .btn {
+    width: 100%; border: none; border-radius: 9px; padding: 11px 16px;
+    font-size: 14.5px; font-weight: 600; cursor: pointer; transition: .15s;
+    background: var(--primary); color: #fff; margin-top: 6px;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .foot-link {
+    text-align: center; margin-top: 16px; font-size: 13px; color: var(--muted);
+  }
+  .foot-link a { color: #93c5fd; text-decoration: none; }
+  .foot-link a:hover { text-decoration: underline; }
+  .msg-box {
+    margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: none;
+  }
+  .msg-err { display: block; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.35); color: #fecaca; }
+  .msg-ok { display: block; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #a7f3d0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div style="display:flex;justify-content:center;margin-bottom:12px;">
+      <svg viewBox="0 0 128 128" width="52" height="52" style="border-radius:14px;box-shadow:0 8px 24px rgba(14,165,233,0.28);" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s9bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient><linearGradient id="s9wv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="50%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect x="1" y="1" width="126" height="126" rx="27" fill="url(#s9bg)" stroke="#bae6fd" stroke-width="2"/><path d="M64 20c24.3 0 44 19.7 44 44s-19.7 44-44 44S20 88.3 20 64c0-18.6 11.5-34.5 27.8-40.9C45 31 50 38 64 38c14 0 24 8 24 26 0-20-10-44-24-44z" fill="url(#s9wv)"/><circle cx="64" cy="64" r="34" fill="url(#s9wv)"/><path d="M36 74c10-12 22 4 36-6 9-6 18-10 25-6-2 17-16 30-33 30-13 0-24-7-28-18z" fill="#38bdf8" fill-opacity="0.45"/><path d="M55 49c0-2.5 2.7-4 4.8-2.7l22 13.7c2 1.2 2 4.1 0 5.4l-22 13.7c-2.1 1.3-4.8-.2-4.8-2.7V49z" fill="#ffffff"/></svg>
+    </div>
+    <div class="badge">EMBY ACCESS CONTROL · SKYPROXY</div>
+    <h1>🎟 使用邀请码注册 Emby 账号</h1>
+    <p>注册后自动跳转个人中心，扫码绑定 115 网盘即可秒播全库</p>
+  </div>
+
+  <div class="card">
+    <div class="steps">
+      1. 填入管理员发给你的<b>一次性邀请码</b>并设置 Emby 用户名与密码。<br/>
+      2. 注册完成后将自动进入个人中心，可扫码绑定自己的 115 网盘（不互踢）。<br/>
+      3. 绑定完成后，在 Infuse / Emby 客户端填入本反代地址登录即可畅看。
+    </div>
+
+    <div class="field">
+      <label>邀请码 *</label>
+      <input id="sgCode" class="code-in" placeholder="例如: ABCD-EFGH-MWNS-LUAR" autocomplete="off" oninput="previewInviteDebounced()" />
+      <div id="codePreview" style="display:none;font-size:12.5px;padding:8px 10px;border-radius:8px;margin-top:4px;line-height:1.5;"></div>
+    </div>
+    <div class="field">
+      <label>设置 Emby 用户名 *</label>
+      <input id="sgUser" placeholder="2~32 位字母/数字/中文" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label>设置密码 *</label>
+      <input id="sgPass" type="password" placeholder="至少 4 位" autocomplete="new-password" />
+    </div>
+    <div class="field">
+      <label>确认密码 *</label>
+      <input id="sgPass2" type="password" placeholder="再次输入密码" autocomplete="new-password" onkeydown="if(event.key==='Enter')submitSignup()" />
+    </div>
+
+    <button class="btn" id="btnSubmit" onclick="submitSignup()">立即注册 Emby 账号</button>
+    <div id="msgBox" class="msg-box"></div>
+
+    <div class="foot-link">
+      已有 Emby 账号？<a href="/portal">直接登录个人中心绑定 115 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+let previewTimer = null;
+
+function fmtExp(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return iso;
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function previewInviteDebounced() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(previewInviteCode, 300);
+}
+
+async function previewInviteCode() {
+  const code = sgCode.value.trim();
+  const box = document.getElementById('codePreview');
+  if (code.replace(/[-\s]/g, '').length < 12) {
+    box.style.display = 'none';
+    return;
+  }
+  try {
+    const res = await fetch('/api/portal/invite-preview?code=' + encodeURIComponent(code));
+    const d = await res.json();
+    if (!d.message) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    if (d.valid) {
+      let expText = '永久有效';
+      if (d.expires_at) {
+        const diffMs = new Date(d.expires_at).getTime() - Date.now();
+        const rem = diffMs < 86400000 ? Math.max(1, Math.ceil(diffMs / 3600000)) + ' 小时' : Math.ceil(diffMs / 86400000) + ' 天';
+        expText = `有效期至 ${fmtExp(d.expires_at)}（剩余约 ${rem}）`;
+      }
+      const libText = d.library_scope === 'selected' && d.library_names && d.library_names.length
+        ? `指定媒体库（${d.library_names.join('、')}）` : '全部媒体库';
+      box.style.background = 'rgba(16,185,129,0.12)';
+      box.style.border = '1px solid rgba(16,185,129,0.35)';
+      box.style.color = '#a7f3d0';
+      box.textContent = `✅ 邀请码有效 · ${expText} · 可见范围：${libText}`;
+    } else {
+      box.style.background = 'rgba(239,68,68,0.14)';
+      box.style.border = '1px solid rgba(239,68,68,0.35)';
+      box.style.color = '#fecaca';
+      box.textContent = '❌ ' + d.message;
+    }
+  } catch (_) {}
+}
+
+// Auto-fill invite code from URL query (?code=XXXX-XXXX-XXXX-XXXX)
+(function() {
+  const qs = new URLSearchParams(window.location.search);
+  const c = qs.get('code');
+  if (c) {
+    document.getElementById('sgCode').value = c.trim();
+    previewInviteCode();
+  }
+})();
+
+function showMsg(text, ok) {
+  const box = document.getElementById('msgBox');
+  box.textContent = text;
+  box.className = 'msg-box ' + (ok ? 'msg-ok' : 'msg-err');
+}
+
+async function submitSignup() {
+  const invite_code = sgCode.value.trim();
+  const username = sgUser.value.trim();
+  const password = sgPass.value;
+  const password2 = sgPass2.value;
+  if (!invite_code) return showMsg('请输入邀请码', false);
+  if (username.length < 2) return showMsg('用户名至少 2 个字符', false);
+  if (password.length < 4) return showMsg('密码至少 4 位', false);
+  if (password !== password2) return showMsg('两次输入的密码不一致', false);
+
+  btnSubmit.disabled = true;
+  btnSubmit.textContent = '正在创建 Emby 账号...';
+  try {
+    const res = await fetch('/api/portal/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ invite_code, username, password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('注册失败 HTTP ' + res.status));
+    if (data.token) {
+      localStorage.setItem('skystrm_portal_token', data.token);
+    }
+    showMsg('✅ ' + (data.message || '注册成功！正在跳转个人中心...'), true);
+    setTimeout(() => { window.location.href = '/portal'; }, 1000);
+  } catch (e) {
+    showMsg('❌ ' + e.message, false);
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = '立即注册 Emby 账号';
+  }
+}
+</script>
+</body>
+</html>

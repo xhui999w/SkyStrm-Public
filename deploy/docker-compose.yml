@@ -1,0 +1,20 @@
+services:
+  skystrm:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: skystrm:latest
+    container_name: skystrm
+    restart: unless-stopped
+    ports:
+      - "9527:9527"   # Web 管理后台 & /d/115 直链入口
+      - "8095:8095"   # Emby / Jellyfin 302 直链反代端口
+    environment:
+      - TZ=Asia/Shanghai
+      - SKYSTRM_ADMIN_USER=admin
+      - SKYSTRM_ADMIN_PASS=admin123
+      - SKYSTRM_JWT_SECRET=change-this-secret
+      - SKYSTRM_BASE_URL=http://192.168.1.100:9527
+    volumes:
+      - ./data:/app/data
+      - ./strm:/app/strm

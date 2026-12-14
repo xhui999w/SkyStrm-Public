@@ -1,0 +1,225 @@
+/* SkyStrm workspace shell. Keep the media tools' own theme tokens intact. */
+#appView .sidebar {
+  --sb-bg: linear-gradient(165deg,#152947,#101d35 70%);
+  --sb-border: #263a57; --sb-text: #c2d1e7; --sb-text-strong: #fff;
+  --sb-hover: #233b5f; --sb-sec-border: #304463;
+  --sb-active-bg: linear-gradient(110deg,#2357ce,#2268de);
+  position: sticky; top: 0; height: 100dvh; width: 224px; z-index: 34;
+}
+#appView .brand-box {
+  display: grid; grid-template-columns: 38px 1fr; gap: 1px 12px;
+  padding: 22px 19px 18px; border: none !important;
+}
+#appView .brand-logo { grid-row: span 2; width: 38px; height: 38px; margin: 0; }
+#appView .brand-title { font-size: 19px; font-weight: 740; letter-spacing: -.5px; }
+#appView .brand-sub { color: #9eb8d7 !important; font-size: 11px; }
+.sky-search {
+  display: flex; align-items: center; margin: 0 14px 12px; padding: 0 9px;
+  background: #ffffff0d; border: 1px solid #ffffff29; border-radius: 9px; color: #b1c8e6;
+}
+.sky-search svg, .sky-jump svg, #skyMenu svg, .sky-shortcuts svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+#skyNav .sky-search input {
+  width: 100%; min-width: 0; background: none !important; border: none !important;
+  box-shadow: none !important; padding: 9px 6px; font-size: 12px; color: white !important;
+}
+#skySearch::placeholder { color: #bccce1; }
+.sky-search:focus-within { outline: 2px solid #76b8ff; }
+.sky-search kbd { font: 11px monospace; white-space: nowrap; }
+#skyNoMatch { margin: 0 16px; font-size: 12px; }
+#skyNav .nav-list { gap: 5px; padding: 0 12px 20px; scrollbar-color: #446082 transparent; scrollbar-width: thin; }
+#skyNav .nav-section { background: transparent; box-shadow: none; border: none; padding: 3px 0; flex: none; }
+#skyNav .nav-sub { margin: 4px 0 2px 18px; padding-left: 7px; }
+#skyNav .nav-item, #skyNav .nav-group-head { min-height: 34px; font-size: 13px; }
+#skyNav .nav-ico { background: transparent; box-shadow: none; color: #97badf; }
+#skyNav .nav-item svg { color: #93b5da; }
+#skyNav .nav-item.active, #skyNav .nav-item.active svg { color: white !important; }
+#skyNav .sky-miss { display: none !important; }
+#skyNav.sky-filtering .nav-sub { display: flex !important; }
+#skyNav.sky-filtering .nav-group-head { display: none; }
+#skyNav button:focus-visible { outline: 2px solid #8adfff; outline-offset: -2px; }
+#appView .topbar { min-height: 60px; gap: 10px; padding-inline: clamp(12px,2vw,28px); }
+#appView #breadcrumb { font-size: 14px !important; color: var(--text) !important; font-weight: 650; }
+#appView .topbar-right { gap: 8px; margin-left: auto; }
+#appView .topbar .pill { min-height: 32px; border-radius: 18px; }
+#appView .topbar .pill-ver { order: -1; color: var(--muted) !important; background: none !important; border: 0 !important; }
+#skyMenu { display: none; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px; }
+#loginView { background: radial-gradient(ellipse at 25% 12%, #235593, transparent 65%),#0e1d36 !important; padding: 16px; }
+#loginView .login-card { width: min(100%,405px); box-shadow: 0 25px 80px #010b244f; }
+
+#appView .content:has(> #tab-sync-hub:not(.hidden)) { padding: clamp(10px,1.45vw,24px); background: transparent; }
+#appView #tab-sync-hub { background: transparent !important; }
+.sky-band {
+  display: flex; gap: 14px; align-items: center; justify-content: space-between;
+  padding: 22px 26px; margin-bottom: 18px; color: white; border-radius: 14px;
+  background: url('/sky-wave.svg') no-repeat right center / auto 100%, linear-gradient(115deg,#102b58 14%,#234d96 62%,#126b86);
+  box-shadow: 0 6px 18px #122f6014;
+}
+.sky-eyebrow { font: 650 11px/1.3 system-ui,sans-serif; letter-spacing: .16em; color: #a9e2ff; }
+#appView .sky-band h1 { font-size: 20px; font-weight: 720; color: white; margin: 5px 0 9px; }
+.sky-health { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
+#appView .sky-band :is(#syncServiceStatus,#syncHubCronPill,#skyUpdated) {
+  color: #e3f1ff !important; background: transparent !important; font-size: 12px; font-weight: 500;
+  border: none; padding: 0; line-height: 1.6; white-space: normal; min-height: 0;
+}
+#syncServiceStatus::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; background: #ffd483; border-radius: 50%; }
+#syncServiceStatus.is-connected::before { background: #65ecc6; box-shadow: 0 0 0 4px #65ecc620; }
+.sky-jump {
+  display: inline-flex; align-items: center; gap: 9px; flex: none;
+  border: 1px solid #ffffff69; background: #102c5bcb; color: #fff; font-weight: 600; font-size: 13px;
+  border-radius: 9px; padding: 10px 14px; cursor: pointer; transition: background .15s;
+}
+.sky-jump:hover { background: #174e9e; }
+.sky-jump:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+#appView #tab-sync-hub .sync-acct-card, #appView #tab-sync-hub .sync-board-3 { gap: 16px; margin: 0 0 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+#appView #tab-sync-hub .sync-acct-card { background: none !important; padding: 0; border: 0; box-shadow: none !important; }
+#appView #tab-sync-hub :is(.sync-identity,.sync-account-settings,.sync-panel), #tab-dashboard :is(.stat-card,.sky-shortcuts button) {
+  border: 1px solid var(--border); background: var(--surface) !important; border-radius: 14px; box-shadow: var(--card-shadow);
+}
+#appView #tab-sync-hub :is(.sync-identity,.sync-account-settings,.sync-panel-body) { padding: 16px; }
+#appView #tab-sync-hub :is(.sync-account-data,.sync-acct-grid) { background: var(--surface-sub) !important; box-shadow: none; border-color: var(--border); }
+#appView #tab-sync-hub .sync-acct-tag { width: 43px; height: 40px; font-size: 16px; border-radius: 12px; box-shadow: none; }
+#appView #tab-sync-hub .sync-account-settings h2, #appView #tab-sync-hub .sync-identity h2 { font-size: 16px; }
+#appView #tab-sync-hub .sync-acct-acts { display: flex; flex-wrap: wrap; gap: 7px; }
+#appView #tab-sync-hub .sync-acct-acts .btn { font-size: 12px; min-height: 32px; }
+#appView #tab-sync-hub .sync-acct-acts .btn:not(.btn-primary) {
+  background: var(--surface) !important; color: var(--text-2) !important; border: 1px solid var(--border-strong) !important;
+}
+#appView #tab-sync-hub .sync-acct-acts .btn:not(.btn-primary):hover { color: var(--primary) !important; border-color: currentColor !important; }
+#appView #tab-sync-hub .sync-panel-rec { grid-column: 1 / -1; scroll-margin-top: 80px; }
+#appView #tab-sync-hub .sync-panel-head {
+  background: var(--surface) !important; color: var(--primary); padding: 14px 16px; min-height: 64px;
+  border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+#appView #tab-sync-hub .sync-panel-icon { background: var(--primary-soft); border-radius: 10px; width: 36px; height: 36px; padding: 8px; color: var(--primary); }
+#appView #tab-sync-hub .sync-panel-mid .sync-panel-icon { color: var(--success); background: var(--success-soft); }
+#appView #tab-sync-hub .sync-panel-organize .sync-panel-icon { color: var(--purple); background: var(--purple-soft); }
+#appView #tab-sync-hub .sync-panel-title { color: var(--text); font-size: 16px; }
+#appView #tab-sync-hub :is(.sync-panel-heading p,#recCountBadge) { color: var(--muted); font-size: 12px; }
+#appView #tab-sync-hub .sync-panel-tag { background: none; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#appView #tab-sync-hub .compact-form { gap: 12px; }
+#appView #tab-sync-hub .compact-row .form-label { font-size: 12px; color: var(--text-2); }
+#appView #tab-sync-hub .compact-row :is(input:not([type=checkbox]),select) { min-height: 33px; background-color: var(--surface-sub); font-size: 12px; color: var(--text); border-color: var(--border); }
+#appView #tab-sync-hub .sync-rec-table :is(th,td) { padding: 10px 9px; font-size: 12px; }
+#appView #tab-sync-hub .sync-col-time { width: 136px; }
+#appView #tab-sync-hub .sync-col-size { width: 100px; }
+#appView #tab-sync-hub .rec-item-main { font-size: 13px; }
+#tab-dashboard .stats-grid, .sky-shortcuts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); gap: 14px; }
+#tab-dashboard .stat-card { padding: 18px; min-width: 0; }
+#tab-dashboard .stat-card .v { color: var(--text); font-size: 24px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#tab-dashboard .stat-card[data-enabled=true] .v { color: var(--success); }
+.sky-section-title { font-size: 16px; margin: 24px 0 12px; }
+.sky-shortcuts button { display: grid; gap: 7px; padding: 18px; text-align: left; color: var(--text); cursor: pointer; transition: border-color .15s; }
+#tab-dashboard .sky-shortcuts button:hover { border-color: var(--primary); }
+.sky-shortcuts svg { width: 23px; height: 23px; color: var(--primary); }
+.sky-shortcuts strong { font-size: 14px; }
+.sky-shortcuts span { font-size: 12px; color: var(--muted); }
+
+@container sync-hub (max-width: 1030px) {
+  #appView #tab-sync-hub .sync-acct-card { grid-template-columns: minmax(0,1fr); }
+}
+@container sync-hub (max-width: 790px) {
+  #appView #tab-sync-hub .sync-board-3 { grid-template-columns: minmax(0,1fr); }
+  #appView #tab-sync-hub .sync-col-time { width: 84px; }
+  #appView #tab-sync-hub .sync-col-size { width: 68px; }
+}
+@media(max-width: 1000px) {
+  #appView .topbar .pill-ver { display: none; }
+}
+@media(max-width: 860px) {
+  #appView.layout { flex-direction: column; }
+  #appView #skyNav { display: none; position: fixed; inset: 60px 0 auto; width: 100%; height: min(72dvh,650px); }
+  #appView.sky-open #skyNav { display: flex; }
+  #skyMenu { display: inline-flex; }
+  #skyNav .nav-list, #skyNav .nav-sub { flex-direction: column; overflow-y: auto; }
+  #skyNav .nav-section { width: 100%; }
+  #skyNav .nav-sub { display: flex; }
+  #skyNav .brand-box { display: none; }
+  #skyNav .sky-search { margin-top: 14px; }
+  #appView .topbar { position: sticky; top: 0; height: 60px; padding: 8px; flex-wrap: nowrap; }
+  #appView .topbar-right { gap: 4px; flex-wrap: nowrap; }
+  #appView .topbar .pill { padding: 5px 8px; font-size: 12px; white-space: nowrap; }
+  #appView #breadcrumb { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+@media(max-width: 610px) {
+  .sky-band { flex-wrap: wrap; background-size: auto 100%; padding: 17px; gap: 10px; }
+  .sky-health { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .sky-jump { padding: 7px 10px; }
+  #appView #topUser { max-width: 62px; overflow: hidden; text-overflow: ellipsis; }
+  #appView #tab-sync-hub :is(.sync-identity,.sync-account-settings,.sync-panel-body) { padding: 10px; }
+  #appView #tab-sync-hub .sync-panel-body .compact-row { grid-template-columns: minmax(0,1fr) !important; }
+  #appView #tab-sync-hub .sync-acct-grid { grid-template-columns: minmax(0,1fr); }
+  #appView #tab-sync-hub .sync-rec-table :is(th,td) { padding: 7px 4px; }
+}
+
+/* Keep long account names and scheduled job descriptions inside the shell. */
+#appView .sky-headline { min-width: 0; overflow-wrap: anywhere; }
+#appView .sky-health #syncHubCronPill { max-width: 100%; flex-wrap: wrap; }
+#appView #skyNav #skySearch::placeholder { color: #b8cbe1; opacity: 1; }
+#appView #tab-sync-hub .sync-acct-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+#appView #tab-sync-hub .sync-acct-field { flex-wrap: wrap; min-width: 0; }
+#appView #tab-sync-hub .sync-acct-field input { min-width: 0; }
+@media (max-width: 860px) {
+  #appView.layout .main-wrap .topbar { flex-wrap: nowrap; height: 60px; padding: 8px; }
+  #appView.layout .main-wrap .topbar-right { flex-wrap: nowrap; }
+  #appView.layout #skyNav { flex-direction: column; padding: 0; }
+  #appView.layout #skyNav .nav-list { display: flex; flex-direction: column; overflow-y: auto; }
+  #appView.layout #skyNav .nav-sub { flex-direction: column; }
+}
+@media (max-width: 520px) {
+  #appView .topbar #breadcrumb { display: none; }
+  #appView.layout .topbar .pill { font-size: 11.5px; padding: 5px 7px; }
+  #appView .sky-band { background-image: linear-gradient(115deg,#102b58,#234d96 65%,#126b86); }
+  #appView #tab-sync-hub .sync-acct-grid { grid-template-columns: minmax(0,1fr); }
+  #appView #tab-sync-hub .sync-panel .compact-row { grid-template-columns: minmax(0,1fr) !important; }
+}
+@media (max-width: 360px) {
+  #appView #topUser { display: none; }
+  #appView.layout .topbar .pill { gap: 3px; padding-inline: 4px; }
+  #appView #tab-sync-hub .sync-account-data { grid-template-columns: minmax(0,1fr); }
+  #appView #tab-sync-hub .sync-account-storage { border-left: 0; padding-left: 0; }
+}
+
+/* Account actions stay with the account. Keep reset away from the main action. */
+#appView #tab-sync-hub :is(.sync-identity,.sync-account-settings) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#appView #tab-sync-hub .sync-account-settings-head { margin-bottom: 0; min-height: 40px; }
+#appView #tab-sync-hub .sync-account-data { margin-top: 0; flex: 1; align-items: center; }
+#appView #tab-sync-hub .sync-identity-head p { font-size: 12px; line-height: 1.5; }
+#appView #tab-sync-hub .sync-acct-acts { justify-content: flex-start; padding-top: 0; margin-top: auto; }
+#appView #tab-sync-hub .sync-acct-acts .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; flex: 0 1 auto; padding: 7px 12px; min-height: 34px;
+}
+#appView #tab-sync-hub .sync-identity .sync-acct-acts .btn { flex: 1 1 auto; }
+#tab-sync-hub .sync-acct-acts svg {
+  width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+#appView #tab-sync-hub .sync-act-bar:not(.sync-organize-action) { justify-content: flex-end; }
+#appView #tab-sync-hub .sync-act-bar .btn { min-height: 34px; font-size: 12px; padding-inline: 11px; }
+#appView #tab-sync-hub .sky-reset {
+  margin-right: auto; color: var(--muted); background: transparent;
+  border: 1px solid transparent; padding: 6px; font-size: 12px; border-radius: 8px; cursor: pointer;
+}
+#appView #tab-sync-hub .sky-reset:hover { color: var(--danger); background: var(--danger-soft); }
+#appView #tab-sync-hub .sky-reset:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+#tab-sync-hub .sky-reset:disabled { opacity: .55; cursor: not-allowed; }
+#appView #tab-sync-hub .sync-panel-full[data-dirty="yes"] .sync-scope {
+  border-color: var(--primary); background: var(--primary-soft);
+}
+#appView #tab-sync-hub .sync-panel-full[data-dirty="yes"] #btnSaveSync {
+  background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important;
+}
+#appView #tab-sync-hub .sync-panel-full[data-dirty="yes"] #btnRunFull {
+  color: var(--text-2) !important; background: var(--surface-sub) !important; border-color: var(--border) !important;
+}
+@container sync-hub (max-width: 530px) {
+  #appView #tab-sync-hub .sync-identity .sync-acct-acts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #appView #tab-sync-hub .sync-identity .sync-acct-acts .btn { padding-inline: 5px; white-space: normal; }
+}

@@ -1,0 +1,25 @@
+# Binaries
+skystrm
+skystrm-*
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Local data & secrets
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+.env
+.env.*
+*cookies*.txt
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
